@@ -1,0 +1,103 @@
+/**
+ * Monoversal Hub – Assessment Webhook (Next.js payload)
+ * 
+ * Deploy:
+ * 1. script.google.com → New project
+ * 2. Paste this file
+ * 3. Set SECRET to a long random string (32+ chars)
+ * 4. Create a Google Sheet, name a tab "Assessment Raw" (or let script create it)
+ * 5. Bind script to that spreadsheet (Extensions → Apps Script from the Sheet, or copy project)
+ * 6. Deploy → New deployment → Web app
+ *    - Execute as: Me
+ *    - Who has access: Anyone
+ * 7. Copy the /exec URL
+ * 8. In Vercel → Project → Settings → Environment Variables:
+ *    WEBHOOK_URL = that /exec URL
+ *    WEBHOOK_SECRET = the same SECRET string
+ * 9. Redeploy the site so env vars apply
+ *
+ * Payload shape from app/assessment/result (via /api/lead):
+ * { name, business_type, traffic_source, conversion_path, landing_place,
+ *   biggest_problem, email, phone, consent, website (honeypot),
+ *   scores: { offer, traffic, path, assets, total, weakest, need_type, verdict },
+ *   submitted_at, token }
+ */
+
+const SHEET_NAME = "Assessment Raw";
+const SECRET = "REPLACE_WITH_LONG_RANDOM_TOKEN";
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+
+    if (data.token !== SECRET) {
+      return jsonOut({ ok: false, error: "unauthorized" });
+    }
+
+    // Honeypot
+    if (data.website && String(data.website).trim() !== "") {
+      return jsonOut({ ok: true, skipped: "honeypot" });
+    }
+
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = ss.getSheetByName(SHEET_NAME);
+    if (!sheet) {
+      sheet = ss.insertSheet(SHEET_NAME);
+      sheet.appendRow([
+        "submitted_at",
+        "name",
+        "email",
+        "phone",
+        "consent",
+        "business_type",
+        "traffic_source",
+        "conversion_path",
+        "landing_place",
+        "biggest_problem",
+        "need_type",
+        "verdict",
+        "total",
+        "offer",
+        "traffic",
+        "path",
+        "assets",
+        "weakest",
+        "raw_json",
+      ]);
+    }
+
+    const scores = data.scores || {};
+
+    sheet.appendRow([
+      data.submitted_at || new Date().toISOString(),
+      data.name || "",
+      data.email || "",
+      data.phone || "",
+      data.consent ? "Yes" : "No",
+      data.business_type || "",
+      data.traffic_source || "",
+      data.conversion_path || "",
+      data.landing_place || "",
+      data.biggest_problem || "",
+      scores.need_type || "",
+      scores.verdict || "",
+      scores.total || 0,
+      scores.offer || 0,
+      scores.traffic || 0,
+      scores.path || 0,
+      scores.assets || 0,
+      scores.weakest || "",
+      JSON.stringify(data),
+    ]);
+
+    return jsonOut({ ok: true });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err.message || err) });
+  }
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
+    ContentService.MimeType.JSON
+  );
+}

@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand system: dark brown + cream + orange */
+    --brand-orange: 12 87% 54%; /* #F04D23 */
+    --brand-dark: 24 30% 9%; /* #1F1710 */
+    --brand-cream: 36 45% 92%; /* #F5EDE0 */
+    --brand-muted: 32 18% 58%; /* approx #8A7D6D / CBBFAE */
+
+    --background: 36 45% 97%;
+    --foreground: 24 30% 9%;
+    --primary: 12 87% 54%;
+    --primary-foreground: 36 45% 92%;
+    --secondary: 36 30% 94%;
+    --secondary-foreground: 24 30% 9%;
+    --muted: 36 20% 92%;
+    --muted-foreground: 24 10% 40%;
+    --accent: 12 87% 54%;
+    --accent-foreground: 36 45% 92%;
+    --border: 30 15% 85%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Assessment flow interactions */
+.option-tile {
+  transition: border-color 160ms ease, background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.option-tile[data-selected="true"] {
+  border-color: #f04d23;
+  background: rgba(240, 77, 35, 0.12);
+  box-shadow: 0 0 0 1px #f04d23, 0 0 24px rgba(240, 77, 35, 0.2);
+}
+
+.progress-fill {
+  transition: width 280ms ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option-tile,
+  .progress-fill,
+  .btn-primary {
+    transition: none;
+  }
+}
