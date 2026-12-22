@@ -207,8 +207,8 @@ export default function AssessmentPage() {
         {step.type === "reflection" && (
           <div className="mt-4 rounded-card border border-brown-muted bg-brown-card p-5">
             <p className="text-[15px] leading-relaxed text-assessMuted">
-              A polished page does not automatically turn interest into yes. A
-              clear path — built around how you actually work — is what does.
+              A polished page does not automatically close the gap. A clear path
+              — built around how you actually work — is what does.
             </p>
           </div>
         )}

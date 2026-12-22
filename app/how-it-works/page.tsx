@@ -5,7 +5,7 @@ const steps = [
   {
     step: "01",
     title: "Assessment",
-    body: "You complete a short diagnostic that looks at how you currently get customers, where attention is lost, and what kind of page would actually help. This replaces guessing or package browsing.",
+    body: "You complete a short diagnostic that looks at how people currently find you, where interest usually stalls, and what kind of page would help close the gap. This replaces guessing or browsing packages.",
   },
   {
     step: "02",
@@ -20,7 +20,7 @@ const steps = [
   {
     step: "04",
     title: "Design & build",
-    body: "A mobile-first conversion page is designed and built around one offer and one primary action. Clean spacing, sharp typography, one clear path.",
+    body: "A mobile-first conversion page is designed and built around one offer and one primary action. Clean spacing, sharp typography, one clear path that closes the gap.",
   },
   {
     step: "05",
@@ -44,8 +44,8 @@ export default function HowItWorksPage() {
             How it works
           </h1>
           <p className="mt-4 max-w-xl text-lg text-[hsl(var(--brand-muted))]">
-            A clear process. No package theatre. The assessment comes first so
-            both sides understand what is actually needed.
+            A clear process. No package theatre. We start by helping you see the
+            gap so both sides understand what is actually needed.
           </p>
         </div>
       </section>
@@ -79,11 +79,11 @@ export default function HowItWorksPage() {
         <div className="container flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="font-display text-2xl font-medium tracking-tight md:text-3xl">
-              Start with the assessment
+              See the gap
             </h2>
             <p className="mt-2 max-w-lg opacity-90">
-              It helps you see the real conversion gap. No prices, no package
-              push — just a clearer next step.
+              It shows where interest usually stalls. No prices, no package push
+              — just a clearer next step.
             </p>
           </div>
           <Button
@@ -92,7 +92,7 @@ export default function HowItWorksPage() {
             asChild
           >
             <a href="/assessment">
-              Start the assessment
+              See the gap
               <ArrowRight className="h-4 w-4" />
             </a>
           </Button>

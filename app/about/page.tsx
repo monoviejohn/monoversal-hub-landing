@@ -30,12 +30,14 @@ export default function AboutPage() {
               </h2>
               <p className="mt-3 text-muted-foreground">
                 Monoversal Hub builds conversion-focused landing pages for
-                coaches, consultants, course creators, YouTube educators and
-                tutors who already have an audience and a monetizable offer.
+                coaches, consultants, course creators, educators, and local
+                service providers who already get interest and need a clear
+                place to send it.
               </p>
               <p className="mt-3 text-muted-foreground">
                 We do not build generic brochure websites. We build dedicated
-                conversion destinations: one page, one offer, one primary action.
+                conversion destinations that close the gap between interest and
+                the next step: one page, one offer, one primary action.
               </p>
             </div>
 
@@ -44,9 +46,9 @@ export default function AboutPage() {
                 Who it is for
               </h2>
               <p className="mt-3 text-muted-foreground">
-                People who already drive traffic or hold attention — and need
-                the missing conversion layer between that attention and a clear
-                next step (book a call, apply, enroll, buy).
+                People who already attract attention — through social media,
+                recommendations, YouTube, walk-ins or local search — and need the
+                missing layer that turns that interest into a clear yes.
               </p>
             </div>
 
@@ -68,9 +70,9 @@ export default function AboutPage() {
               </h2>
               <p className="mt-3 text-muted-foreground">
                 Monoversal Hub is early-stage and hands-on. Every project gets
-                direct involvement. The process starts with an assessment so
-                both sides understand the real need before any proposal is
-                written.
+                direct involvement. The process starts by helping you see the
+                gap so both sides understand the real need before any proposal
+                is written.
               </p>
             </div>
           </div>
@@ -81,11 +83,11 @@ export default function AboutPage() {
         <div className="container flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="font-display text-2xl font-medium tracking-tight md:text-3xl">
-              See what you actually need
+              See the gap
             </h2>
             <p className="mt-2 max-w-lg opacity-90">
-              The assessment is the starting point. It helps clarify the
-              conversion gap before any commitment.
+              It is the starting point. It clarifies where interest stalls
+              before any commitment.
             </p>
           </div>
           <Button
@@ -94,7 +96,7 @@ export default function AboutPage() {
             asChild
           >
             <a href="/assessment">
-              Start the assessment
+              See the gap
               <ArrowRight className="h-4 w-4" />
             </a>
           </Button>

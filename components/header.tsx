@@ -44,7 +44,7 @@ export function Header() {
             asChild
           >
             <a href="/assessment">
-              Start the assessment
+              See the gap
             </a>
           </Button>
         </nav>
@@ -84,7 +84,7 @@ export function Header() {
               asChild
             >
               <a href="/assessment">
-                Start the assessment
+                See the gap
               </a>
             </Button>
           </div>

@@ -10,8 +10,9 @@ export function Footer() {
               Monoversal Hub
             </div>
             <p className="mt-2 text-sm leading-relaxed">
-              Conversion landing pages for coaches, course creators and
-              educators. Education first. Then the assessment.
+              Conversion landing pages for coaches, course creators, educators
+              and local service providers. Education first. Then we help you see
+              the gap.
             </p>
           </div>
 

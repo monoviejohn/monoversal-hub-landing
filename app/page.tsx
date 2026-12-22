@@ -16,16 +16,16 @@ import {
 
 const problems = [
   {
-    title: "Warm traffic hits a menu of links",
-    body: "Link-in-bio tools and multi-page sites force visitors to choose. That decision fatigue quietly costs bookings, applications and sales.",
+    title: "Warm interest hits a menu of links",
+    body: "Link-in-bio tools and multi-page sites force people to choose. The gap opens right there.",
   },
   {
     title: "Generic websites explain everything",
-    body: "They try to be about the company, the services, the blog and the offer at once. The primary action gets lost.",
+    body: "They try to be about the company, the services, the story and the offer at once. The primary action gets lost in the gap.",
   },
   {
     title: "Attention is not the bottleneck",
-    body: "Creators who already have an audience still struggle to turn that attention into a clear next step.",
+    body: "People who already get enquiries, messages or views still struggle to close the gap between interest and yes.",
   },
 ];
 
@@ -99,20 +99,21 @@ export default function Home() {
         <div className="container grid gap-12 py-20 md:grid-cols-[1.25fr_1fr] md:items-center md:py-28">
           <div>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[hsl(var(--brand-muted))]/40 px-4 py-1.5 text-sm text-[hsl(var(--brand-muted))]">
-              Conversion landing pages for experts &amp; educators
+              Conversion destinations for experts and local service providers
             </div>
             <h1 className="font-display text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
-              Turn warm traffic into{" "}
+              Turn warm interest into{" "}
               <span className="text-[hsl(var(--brand-orange))]">
-                one clear action
+                one clear next step
               </span>
               .
             </h1>
             <p className="mt-6 max-w-lg text-lg text-[hsl(var(--brand-muted))]">
-              Monoversal Hub builds focused landing pages for coaches, course
-              creators and educators who already have an audience. The site
-              educates first — then the assessment helps you clarify what you
-              actually need.
+              When people are already interested — from Instagram, WhatsApp,
+              YouTube or a recommendation — they need one focused place to go.
+              Monoversal Hub builds that page around the single offer you are
+              selling right now. First we help you see the gap between interest
+              and yes.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
@@ -123,12 +124,12 @@ export default function Home() {
                 <a
                   href={ASSESSMENT_URL}
                 >
-                  Start the assessment
+                  See the gap
                   <ArrowRight className="h-4 w-4" />
                 </a>
               </Button>
               <p className="text-sm text-[hsl(var(--brand-muted))]">
-                Short form. Helps you see the real gap.
+                Short form. Shows where interest usually stalls.
               </p>
             </div>
             <p className="mt-4 text-sm text-[hsl(var(--brand-muted))]">
@@ -151,13 +152,15 @@ export default function Home() {
           <h2 className="font-display max-w-2xl text-3xl font-medium tracking-tight text-[hsl(var(--brand-dark))] md:text-4xl">
             Holding attention is no longer the main problem.
             <span className="block text-[hsl(var(--brand-orange))]">
-              Conversion is.
+              The gap is.
             </span>
           </h2>
           <p className="mt-4 max-w-2xl text-[hsl(var(--brand-dark))]/80">
-            When warm, high-intent traffic lands on a link tree or a multi-page
-            site, visitors face choices instead of a clear next step. That gap
-            costs results.
+            When someone is interested and you send them to a link tree, a
+            multi-page site, or just your WhatsApp, the focus often disappears.
+            They face choices instead of one clear action. That quiet gap
+            between “I’m interested” and the next step costs bookings,
+            applications and sales.
           </p>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {problems.map((item) => (
@@ -183,12 +186,12 @@ export default function Home() {
       <section className="border-b border-border">
         <div className="container py-16 md:py-20">
           <h2 className="font-display max-w-xl text-3xl font-medium tracking-tight md:text-4xl">
-            One page. One offer. One conversion.
+            One page. One offer. One clear action.
           </h2>
           <p className="mt-4 max-w-2xl text-muted-foreground">
-            We close the gap between audience attention and client action with a
-            single, focused destination built around the offer you are selling
-            right now.
+            We close the gap between interest and the next step with a single,
+            focused destination built around the offer you are selling right
+            now.
           </p>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
             {outcomes.map(({ icon: Icon, title, body }) => (
@@ -310,7 +313,7 @@ export default function Home() {
             <a
               href={ASSESSMENT_URL}
             >
-              Start the assessment
+              See the gap
               <ArrowRight className="h-4 w-4" />
             </a>
           </Button>

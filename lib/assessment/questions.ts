@@ -31,7 +31,7 @@ export const STEPS: StepConfig[] = [
     options: [
       { value: "Coach or consultant", label: "I coach or advise people" },
       { value: "Course or education creator", label: "I create courses or teach" },
-      { value: "Local service provider", label: "I run a local service" },
+      { value: "Local service provider", label: "I run a local service (stylist, photographer, technician, etc.)" },
       { value: "Creative or maker", label: "I make or design things" },
       { value: "Product seller", label: "I sell products" },
       { value: "Other", label: "Something else" },
@@ -114,9 +114,9 @@ export const STEPS: StepConfig[] = [
     id: "reflection",
     type: "reflection",
     title: (name) =>
-      name ? `${name}, you're in the right place.` : "You're in the right place.",
+      name ? `${name}, you’re in the right place.` : "You’re in the right place.",
     subtitle:
-      "A polished page does not automatically turn interest into yes. A clear path — built around how you actually work — is what does.",
+      "A polished page does not automatically close the gap. A clear path — built around how you actually work — is what does.",
   },
   {
     id: "contact",
@@ -131,8 +131,8 @@ export const TOTAL_STEPS = STEPS.length;
 /** Intro copy used on the opening screen */
 export const INTRO = {
   headline: "You already know what you offer.",
-  body: "The hard part is the path from “I’m interested” to “yes.”",
+  body: "The hard part is the gap between “I’m interested” and “yes.”",
   detail:
-    "Answer a few short questions. You’ll see the exact place where things usually stall — and what would clear it.",
+    "Answer a few short questions. You’ll see exactly where things usually stall — and what would close the gap.",
   note: "No pitch. Just clarity.",
 };

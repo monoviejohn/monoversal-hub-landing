@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 const faqs = [
   {
     q: "Do I need a full website or just a landing page?",
-    a: "If you are driving traffic to sell one specific offer, a multi-page site creates distraction. A single conversion page keeps visitor focus on one outcome.",
+    a: "If you are driving interest toward one specific offer or service, a multi-page site creates distraction. A single conversion page keeps focus on closing the gap.",
   },
   {
     q: "What is included in a landing page project?",
@@ -12,15 +12,15 @@ const faqs = [
   },
   {
     q: "Can you guarantee a conversion rate or sales result?",
-    a: "No. Conversion depends on offer strength, pricing, traffic quality and follow-up. What we guarantee is a page built to give your offer its best possible chance to convert.",
+    a: "No. Conversion depends on offer strength, pricing, traffic quality and follow-up. What we guarantee is a page built to give your offer its best possible chance to close the gap.",
   },
   {
     q: "Who is this for?",
-    a: "Coaches, consultants, course creators, YouTube educators and high-ticket tutors who already have an audience or traffic source and a clear monetizable offer.",
+    a: "Coaches, consultants, course creators, YouTube educators, high-ticket tutors, and local service providers (stylists, photographers, technicians, and similar) who already have interest coming in and need a clear next step.",
   },
   {
     q: "How does pricing work?",
-    a: "Investment is based on the outcome you want and the scope required. Packages and prices are not published on the site. The assessment and a short review come first; a clear proposal follows when there is a fit.",
+    a: "Investment is based on the outcome you want and the scope required. Packages and prices are not published on the site. Seeing the gap and a short review come first; a clear proposal follows when there is a fit.",
   },
   {
     q: "How fast is the turnaround?",
@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: "What is the assessment?",
-    a: "A short diagnostic that looks at how you currently get customers, where attention is lost, and what kind of page would help. It produces a clear result so both sides understand the real need before any proposal.",
+    a: "A short diagnostic that looks at how people currently find you, where interest usually stalls, and what kind of page would help close the gap. It produces a clear result so both sides understand the real need before any proposal.",
   },
   {
     q: "Is Monoversal Hub a large agency?",
@@ -79,8 +79,7 @@ export default function FAQPage() {
               Still clarifying what you need?
             </h2>
             <p className="mt-2 max-w-lg opacity-90">
-              The assessment is designed for that. Short, focused, and honest
-              about readiness.
+              See the gap. Short, focused, and honest about readiness.
             </p>
           </div>
           <Button
@@ -89,7 +88,7 @@ export default function FAQPage() {
             asChild
           >
             <a href="/assessment">
-              Start the assessment
+              See the gap
               <ArrowRight className="h-4 w-4" />
             </a>
           </Button>

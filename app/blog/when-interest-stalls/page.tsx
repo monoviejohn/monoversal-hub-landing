@@ -104,7 +104,7 @@ export default function PostPage() {
               asChild
             >
               <a href="/assessment">
-                Start the assessment
+                See the gap
                 <ArrowRight className="h-4 w-4" />
               </a>
             </Button>
