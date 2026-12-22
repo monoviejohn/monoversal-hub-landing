@@ -92,10 +92,71 @@ function doPost(e) {
       JSON.stringify(safeData),
     ]);
 
+    // Auto-promote consented leads with contact details into "01 Leads"
+    const hasContact =
+      (data.email && String(data.email).trim() !== "") ||
+      (data.phone && String(data.phone).trim() !== "");
+    if (data.consent === true && hasContact) {
+      promoteToLeads(ss, data, scores);
+    }
+
     return jsonOut({ ok: true });
   } catch (err) {
     return jsonOut({ ok: false, error: String(err.message || err) });
   }
+}
+
+function promoteToLeads(ss, data, scores) {
+  const leadsSheet = ss.getSheetByName("01 Leads");
+  if (!leadsSheet) return;
+
+  const today = Utilities.formatDate(
+    new Date(),
+    ss.getSpreadsheetTimeZone() || "UTC",
+    "yyyy-MM-dd"
+  );
+
+  const noteParts = [
+    "Verdict: " + (scores.verdict || "") + " (" + (scores.total || 0) + "/100)",
+    "Weakest: " + (scores.weakest || ""),
+    "Problem: " + (data.biggest_problem || ""),
+  ];
+  if (data.phone && String(data.phone).trim() !== "") {
+    noteParts.push("Phone/WhatsApp: " + String(data.phone).trim());
+  }
+  const notes = noteParts.join(" | ");
+
+  // Find first empty row in Col D (Full Name) starting at row 4
+  const maxRows = Math.max(leadsSheet.getLastRow(), 4);
+  const nameCol = leadsSheet.getRange(4, 4, maxRows - 3, 1).getValues();
+  let targetRow = maxRows + 1;
+  for (let i = 0; i < nameCol.length; i++) {
+    if (String(nameCol[i][0]).trim() === "") {
+      targetRow = 4 + i;
+      break;
+    }
+  }
+
+  // Write B..O and Q so pre-filled formulas in Col A (Lead ID) and Col P (Days Since Contact) stay intact
+  leadsSheet.getRange(targetRow, 2, 1, 14).setValues([
+    [
+      today,
+      "Assessment",
+      data.name || "",
+      data.business_type || "",
+      data.email || "",
+      "",
+      scores.need_type || "",
+      "",
+      data.conversion_path || "",
+      "N",
+      "Discovery",
+      "Review assessment & follow up",
+      "Monovie",
+      today,
+    ],
+  ]);
+  leadsSheet.getRange(targetRow, 17).setValue(notes);
 }
 
 function jsonOut(obj) {
