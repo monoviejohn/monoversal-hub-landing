@@ -78,7 +78,37 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://instagram.com/monoviepj"
+                    href="https://share.google/6c1WkqwBnE8dfnbSD"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[hsl(var(--brand-cream))]"
+                  >
+                    Google Business Profile
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/monovie-john-609849250"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[hsl(var(--brand-cream))]"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/monoviejohn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[hsl(var(--brand-cream))]"
+                  >
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/monoviepj"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-[hsl(var(--brand-cream))]"
@@ -98,12 +128,22 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://linkedin.com/in/monovie-john-609849250"
+                    href="https://www.tiktok.com/@monoviepj"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-[hsl(var(--brand-cream))]"
                   >
-                    LinkedIn
+                    TikTok
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.facebook.com/share/19MMkNfVQm/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[hsl(var(--brand-cream))]"
+                  >
+                    Facebook
                   </a>
                 </li>
               </ul>
@@ -113,8 +153,8 @@ export function Footer() {
 
         <div className="mt-10 border-t border-[hsl(var(--brand-cream))]/10 pt-6 text-xs">
           <p>
-            One page. One offer. One conversion. · © {new Date().getFullYear()}{" "}
-            Monoversal Hub
+            One page. One offer. One clear action. · © {new Date().getFullYear()}{" "}
+            Monoversal Hub (BN 9319562)
           </p>
         </div>
       </div>

@@ -142,7 +142,39 @@ export default function Home() {
               </a>
             </p>
           </div>
-          <div className="relative hidden aspect-square w-full max-w-md justify-self-end rounded-2xl bg-gradient-to-br from-[hsl(var(--brand-orange))]/90 to-[hsl(var(--brand-dark))] md:block" />
+          <div className="hidden w-full max-w-md justify-self-end rounded-2xl border border-[hsl(var(--brand-muted))]/20 bg-[hsl(var(--brand-cream))]/[0.04] p-6 md:block">
+            <div className="text-xs font-medium uppercase tracking-wider text-[hsl(var(--brand-muted))]">
+              Where interest stalls
+            </div>
+            <div className="mt-5 space-y-4">
+              <div className="rounded-lg border border-[hsl(var(--brand-muted))]/20 bg-[hsl(var(--brand-dark))] p-4">
+                <div className="text-xs text-[hsl(var(--brand-muted))]">
+                  01 · Warm interest arrives
+                </div>
+                <div className="mt-1 font-display text-sm font-medium text-[hsl(var(--brand-cream))]">
+                  Instagram, WhatsApp, YouTube, or referral
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-[hsl(var(--brand-orange))]/40 bg-[hsl(var(--brand-orange))]/10 p-4">
+                <div className="text-xs font-medium text-[hsl(var(--brand-orange))]">
+                  02 · The gap opens
+                </div>
+                <div className="mt-1 text-sm text-[hsl(var(--brand-cream))]/90">
+                  Link trees, generic sites, or scattered DMs split attention
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-[hsl(var(--brand-cream))]/20 bg-[hsl(var(--brand-cream))] p-4 text-[hsl(var(--brand-dark))]">
+                <div className="text-xs font-medium text-[hsl(var(--brand-orange))]">
+                  03 · One focused destination
+                </div>
+                <div className="mt-1 font-display text-sm font-medium">
+                  One page. One offer. One clear next step.
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -75,6 +75,51 @@ export default function AboutPage() {
                 is written.
               </p>
             </div>
+
+            <div className="rounded-lg border border-border bg-secondary/30 p-6">
+              <div className="text-xs font-medium uppercase tracking-wider text-[hsl(var(--brand-orange))]">
+                Founder &amp; Lead Developer
+              </div>
+              <h2 className="mt-1 font-display text-xl font-medium tracking-tight">
+                Monovie Peniel John
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Registered sole-proprietor studio in Nigeria (BN 9319562).
+                Direct, one-on-one engineering and design on every engagement.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-4 text-sm">
+                <a
+                  href="https://www.linkedin.com/in/monovie-john-609849250"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-[hsl(var(--brand-orange))]"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href="https://github.com/monoviejohn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-[hsl(var(--brand-orange))]"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="https://share.google/6c1WkqwBnE8dfnbSD"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-[hsl(var(--brand-orange))]"
+                >
+                  Google Business Profile
+                </a>
+                <a
+                  href="mailto:monoversalhub@gmail.com"
+                  className="underline underline-offset-2 hover:text-[hsl(var(--brand-orange))]"
+                >
+                  Email
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
