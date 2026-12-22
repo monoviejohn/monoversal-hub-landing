@@ -67,6 +67,8 @@ function doPost(e) {
     }
 
     const scores = data.scores || {};
+    const safeData = Object.assign({}, data);
+    delete safeData.token;
 
     sheet.appendRow([
       data.submitted_at || new Date().toISOString(),
@@ -87,7 +89,7 @@ function doPost(e) {
       scores.path || 0,
       scores.assets || 0,
       scores.weakest || "",
-      JSON.stringify(data),
+      JSON.stringify(safeData),
     ]);
 
     return jsonOut({ ok: true });
