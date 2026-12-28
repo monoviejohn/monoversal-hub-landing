@@ -22,7 +22,7 @@ export function Header() {
       <div className="container flex h-16 items-center justify-between">
         <Link
           href="/"
-          className="font-display text-lg font-medium tracking-tight text-[hsl(var(--brand-dark))]"
+          className="font-display text-base font-medium tracking-tight sm:text-lg text-[hsl(var(--brand-dark))]"
         >
           Monoversal Hub
         </Link>
@@ -72,7 +72,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-2.5 text-sm text-[hsl(var(--brand-dark))]"
+              className="rounded-md px-3 py-3 min-h-[44px] text-sm text-[hsl(var(--brand-dark))]"
               onClick={() => setOpen(false)}
             >
               {item.label}

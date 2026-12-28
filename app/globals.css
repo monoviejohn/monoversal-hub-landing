@@ -4,11 +4,14 @@
 
 @layer base {
   :root {
-    /* Brand system: dark brown + cream + orange */
+    /* Brand system: dark brown + cream + orange (refined via Maxi Best Of) */
     --brand-orange: 12 87% 54%; /* #F04D23 */
     --brand-dark: 24 30% 9%; /* #1F1710 */
     --brand-cream: 36 45% 92%; /* #F5EDE0 */
-    --brand-muted: 32 18% 58%; /* approx #8A7D6D / CBBFAE */
+    --brand-muted: 32 18% 58%; /* approx #8A7D6D */
+    --brand-surface: 36 30% 96%; /* #F9F5F0 - subtle card background */
+    --brand-accent: 100 20% 45%; /* #7A8E7A - muted sage secondary accent */
+    --brand-dark-deep: 24 30% 15%; /* #2E241A - deeper variant for hover states */
 
     --background: 36 45% 97%;
     --foreground: 24 30% 9%;
@@ -59,5 +62,26 @@
   .progress-fill,
   .btn-primary {
     transition: none;
+  }
+}
+
+/* Minimum touch targets for mobile accessibility */
+button,
+a[role="button"],
+input[type="button"],
+input[type="submit"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Safe-area aware padding for mobile browsers */
+@supports (padding: max(0px)) {
+  .safe-px {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+  .safe-py {
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
 }

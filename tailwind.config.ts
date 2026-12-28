@@ -49,6 +49,12 @@ const config: Config = {
           DEFAULT: "#CBBFAE",
           dark: "#8A7D6D",
         },
+        // Refined brand extensions (Maxi Best Of)
+        brand: {
+          surface: "hsl(var(--brand-surface))",
+          accent: "hsl(var(--brand-accent))",
+          darkDeep: "hsl(var(--brand-dark-deep))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -16,7 +16,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-8 lg:grid-cols-3">
             <div>
               <div className="text-xs font-medium uppercase tracking-wider text-[hsl(var(--brand-cream))]/60">
                 Explore
