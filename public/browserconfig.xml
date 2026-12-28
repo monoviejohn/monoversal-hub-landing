@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<browserconfig>
+  <msapplication>
+    <tile>
+      <square70x70logo src="/safari-pinned-tab.svg"/>
+      <square150x150logo src="/android-chrome-192x192.svg"/>
+      <square310x310logo src="/android-chrome-512x512.svg"/>
+      <TileColor>#1F1710</TileColor>
+    </tile>
+  </msapplication>
+</browserconfig>

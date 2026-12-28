@@ -4,7 +4,7 @@ export const runtime = "edge";
 export const alt =
   "Monoversal Hub — Turn warm interest into one clear next step";
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const type = "image/png";
 
 export default function Image() {
   return new ImageResponse(
@@ -74,3 +74,4 @@ export default function Image() {
     { ...size }
   );
 }
+

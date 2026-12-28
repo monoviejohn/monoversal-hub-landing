@@ -7,6 +7,23 @@ export const metadata: Metadata = {
   title: "When someone is interested — and then nothing happens | Monoversal Hub",
   description:
     "Interest is not the same as a clear next step. A look at the quiet gap between “I’m interested” and “yes” for coaches, educators and creators.",
+  openGraph: {
+    title: "When someone is interested — and then nothing happens | Monoversal Hub",
+    description:
+      "Interest is not the same as a clear next step. A look at the quiet gap between “I’m interested” and “yes” for coaches, educators and creators.",
+    url: "https://monoversalhub.vercel.app/blog/when-interest-stalls",
+    siteName: "Monoversal Hub",
+    type: "website",
+    images: [
+      {
+        url: "/blog/when-interest-stalls/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "When someone is interested — and then nothing happens | Monoversal Hub",
+      },
+    ],
+  },
 };
 
 export default function PostPage() {
@@ -120,3 +137,4 @@ export default function PostPage() {
     </main>
   );
 }
+

@@ -5,6 +5,23 @@ export const metadata: Metadata = {
   title: "Terms | Monoversal Hub",
   description:
     "Terms of use for the Monoversal Hub website and Assessment.",
+  openGraph: {
+    title: "Terms | Monoversal Hub",
+    description:
+      "Terms of use for the Monoversal Hub website and Assessment.",
+    url: "https://monoversalhub.vercel.app/terms",
+    siteName: "Monoversal Hub",
+    type: "website",
+    images: [
+      {
+        url: "/terms/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Terms | Monoversal Hub",
+      },
+    ],
+  },
 };
 
 export default function TermsPage() {
@@ -144,3 +161,4 @@ export default function TermsPage() {
     </main>
   );
 }
+

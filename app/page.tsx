@@ -1,3 +1,28 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Monoversal Hub — Conversion Destinations for Experts & Local Services",
+  description:
+    "Monoversal Hub builds focused conversion landing pages for coaches, course creators, educators and local service providers. Education first. Then we help you see the gap.",
+  openGraph: {
+    title: "Monoversal Hub — Turn warm interest into one clear next step",
+    description:
+      "One page. One offer. One clear action. Dedicated conversion destinations for experts and local service providers.",
+    url: "https://monoversalhub.vercel.app",
+    siteName: "Monoversal Hub",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Monoversal Hub — Turn warm interest into one clear next step",
+      },
+    ],
+  },
+};
+
 import {
   ArrowRight,
   Target,
@@ -334,3 +359,4 @@ export default function Home() {
     </main>
   );
 }
+

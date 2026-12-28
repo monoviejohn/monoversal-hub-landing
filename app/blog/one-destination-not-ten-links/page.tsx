@@ -7,6 +7,23 @@ export const metadata: Metadata = {
   title: "One destination, not ten links | Monoversal Hub",
   description:
     "Sending people to a menu of options feels helpful. Often it is the moment focus disappears — for coaches, educators and creators with an audience.",
+  openGraph: {
+    title: "One destination, not ten links | Monoversal Hub",
+    description:
+      "Sending people to a menu of options feels helpful. Often it is the moment focus disappears — for coaches, educators and creators with an audience.",
+    url: "https://monoversalhub.vercel.app/blog/one-destination-not-ten-links",
+    siteName: "Monoversal Hub",
+    type: "website",
+    images: [
+      {
+        url: "/blog/one-destination-not-ten-links/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "One destination, not ten links | Monoversal Hub",
+      },
+    ],
+  },
 };
 
 export default function PostPage() {
@@ -117,3 +134,4 @@ export default function PostPage() {
     </main>
   );
 }
+

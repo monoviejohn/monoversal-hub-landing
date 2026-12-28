@@ -5,6 +5,23 @@ export const metadata: Metadata = {
   title: "Privacy | Monoversal Hub",
   description:
     "How Monoversal Hub collects, uses and protects information from the website and the Assessment.",
+  openGraph: {
+    title: "Privacy | Monoversal Hub",
+    description:
+      "How Monoversal Hub collects, uses and protects information from the website and the Assessment.",
+    url: "https://monoversalhub.vercel.app/privacy",
+    siteName: "Monoversal Hub",
+    type: "website",
+    images: [
+      {
+        url: "/privacy/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Privacy | Monoversal Hub",
+      },
+    ],
+  },
 };
 
 export default function PrivacyPage() {
@@ -163,3 +180,4 @@ export default function PrivacyPage() {
     </main>
   );
 }
+

@@ -7,6 +7,23 @@ export const metadata = {
   title: "Blog — Monoversal Hub",
   description:
     "Practical articles on conversion friction, landing pages and turning attention into action — for coaches, educators and creators.",
+  openGraph: {
+    title: "Blog — Monoversal Hub",
+    description:
+      "Practical articles on conversion friction, landing pages and turning attention into action — for coaches, educators and creators.",
+    url: "https://monoversalhub.vercel.app/blog",
+    siteName: "Monoversal Hub",
+    type: "website",
+    images: [
+      {
+        url: "/blog/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Blog — Monoversal Hub",
+      },
+    ],
+  },
 };
 
 export default function BlogPage() {
@@ -87,3 +104,4 @@ export default function BlogPage() {
     </main>
   );
 }
+

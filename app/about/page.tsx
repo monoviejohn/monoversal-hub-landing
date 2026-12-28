@@ -5,6 +5,23 @@ export const metadata = {
   title: "About — Monoversal Hub",
   description:
     "Monoversal Hub is a specialized studio that builds conversion-focused landing pages for coaches, course creators and educators.",
+  openGraph: {
+    title: "About — Monoversal Hub",
+    description:
+      "Monoversal Hub is a specialized studio that builds conversion-focused landing pages for coaches, course creators and educators.",
+    url: "https://monoversalhub.vercel.app/about",
+    siteName: "Monoversal Hub",
+    type: "website",
+    images: [
+      {
+        url: "/about/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "About — Monoversal Hub",
+      },
+    ],
+  },
 };
 
 export default function AboutPage() {
@@ -150,3 +167,4 @@ export default function AboutPage() {
     </main>
   );
 }
+

@@ -4,6 +4,23 @@ export const metadata: Metadata = {
   title: "Assessment | Monoversal Hub",
   description:
     "A short set of questions that shows where interest stalls — and what would clear it. No pitch. Just clarity.",
+  openGraph: {
+    title: "Assessment | Monoversal Hub",
+    description:
+      "A short set of questions that shows where interest stalls — and what would clear it. No pitch. Just clarity.",
+    url: "https://monoversalhub.vercel.app/assessment",
+    siteName: "Monoversal Hub",
+    type: "website",
+    images: [
+      {
+        url: "/assessment/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Assessment | Monoversal Hub",
+      },
+    ],
+  },
 };
 
 /**
@@ -24,3 +41,4 @@ export default function AssessmentLayout({
     </div>
   );
 }
+

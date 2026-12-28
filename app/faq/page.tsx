@@ -40,6 +40,23 @@ export const metadata = {
   title: "FAQ — Monoversal Hub",
   description:
     "Common questions about conversion landing pages, the assessment, pricing principles and who Monoversal Hub works with.",
+  openGraph: {
+    title: "FAQ — Monoversal Hub",
+    description:
+      "Common questions about conversion landing pages, the assessment, pricing principles and who Monoversal Hub works with.",
+    url: "https://monoversalhub.vercel.app/faq",
+    siteName: "Monoversal Hub",
+    type: "website",
+    images: [
+      {
+        url: "/faq/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "FAQ — Monoversal Hub",
+      },
+    ],
+  },
 };
 
 export default function FAQPage() {
@@ -97,3 +114,4 @@ export default function FAQPage() {
     </main>
   );
 }
+

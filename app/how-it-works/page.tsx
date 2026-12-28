@@ -33,6 +33,23 @@ export const metadata = {
   title: "How it works — Monoversal Hub",
   description:
     "How Monoversal Hub works: assessment first, then a focused conversion landing page built around one offer.",
+  openGraph: {
+    title: "How it works — Monoversal Hub",
+    description:
+      "How Monoversal Hub works: assessment first, then a focused conversion landing page built around one offer.",
+    url: "https://monoversalhub.vercel.app/how-it-works",
+    siteName: "Monoversal Hub",
+    type: "website",
+    images: [
+      {
+        url: "/how-it-works/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "How it works — Monoversal Hub",
+      },
+    ],
+  },
 };
 
 export default function HowItWorksPage() {
@@ -101,3 +118,4 @@ export default function HowItWorksPage() {
     </main>
   );
 }
+
