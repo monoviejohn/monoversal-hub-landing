@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/privacy/opengraph-image.png",
+        url: "/privacy/opengraph-image",
         width: 1200,
         height: 630,
         type: "image/png",

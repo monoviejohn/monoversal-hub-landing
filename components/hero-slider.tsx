@@ -29,9 +29,11 @@ export function HeroSlider() {
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!containerRef.current || !trackRef.current) return;
+    const container = containerRef.current;
+    const track = trackRef.current;
+    if (!container || !track) return;
 
-    const slider = new Core(trackRef.current, {
+    const slider = new Core(track, {
       infinite: true,
       snap: true,
       variableWidth: true,
@@ -50,16 +52,16 @@ export function HeroSlider() {
   return (
     <div
       ref={containerRef}
-      className="w-full max-w-md rounded-2xl border border-[hsl(var(--brand-muted))]/20 bg-[hsl(var(--brand-cream))]/[0.04] p-6 sm:p-4 overflow-hidden"
+      className="w-full max-w-md sm:max-w-lg lg:max-w-xl rounded-2xl border border-[hsl(var(--brand-muted))]/20 bg-[hsl(var(--brand-cream))]/[0.04] p-6 sm:p-8 overflow-hidden"
     >
-      <div className="text-xs font-medium uppercase tracking-wider text-[hsl(var(--brand-muted))] mb-5">
+      <div className="text-xs font-medium uppercase tracking-wider text-[hsl(var(--brand-muted))] mb-6 sm:mb-8">
         Where interest stalls
       </div>
-      <div ref={trackRef} className="flex gap-4">
+      <div ref={trackRef} className="flex gap-6 sm:gap-8">
         {slides.map((slide) => (
           <div
             key={slide.number}
-            className="shrink-0 w-[280px] rounded-lg border p-4 flex flex-col gap-2"
+            className="shrink-0 w-[280px] sm:w-[340px] rounded-xl border p-6 sm:p-8 flex flex-col gap-3"
             style={{
               borderColor:
                 slide.variant === "dark"
@@ -72,7 +74,7 @@ export function HeroSlider() {
                   ? "hsl(var(--brand-dark))"
                   : slide.variant === "orange"
                     ? "hsl(var(--brand-orange)) / 10"
-                  : "hsl(var(--brand-cream))",
+                    : "hsl(var(--brand-cream))",
               color:
                 slide.variant === "cream"
                   ? "hsl(var(--brand-dark))"
@@ -84,17 +86,7 @@ export function HeroSlider() {
             <div className="text-xs font-medium tracking-wider">
               {slide.number} · {slide.title}
             </div>
-            <div
-              className="mt-1 font-display text-sm font-medium"
-              style={{
-                color:
-                  slide.variant === "dark"
-                    ? "hsl(var(--brand-cream))"
-                    : slide.variant === "orange"
-                      ? "hsl(var(--brand-cream)) / 90"
-                      : "hsl(var(--brand-orange))",
-              }}
-            >
+            <div className="mt-1 font-display text-sm sm:text-base font-medium leading-relaxed">
               {slide.body}
             </div>
           </div>
