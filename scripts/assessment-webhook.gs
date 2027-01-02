@@ -1,6 +1,6 @@
 /**
  * Monoversal Hub – Assessment Webhook (Next.js payload)
- * 
+ *
  * Deploy:
  * 1. script.google.com → New project
  * 2. Paste this file
@@ -15,16 +15,20 @@
  *    WEBHOOK_URL = that /exec URL
  *    WEBHOOK_SECRET = the same SECRET string
  * 9. Redeploy the site so env vars apply
- *
- * Payload shape from app/assessment/result (via /api/lead):
- * { name, business_type, traffic_source, conversion_path, landing_place,
- *   biggest_problem, email, phone, consent, website (honeypot),
- *   scores: { offer, traffic, path, assets, total, weakest, need_type, verdict },
- *   submitted_at, token }
  */
 
 const SHEET_NAME = "Assessment Raw";
 const SECRET = "REPLACE_WITH_LONG_RANDOM_TOKEN";
+
+function sanitizeCell(value) {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "number" || typeof value === "boolean") return value;
+  var text = String(value);
+  if (/^[=+\-@\t\r]/.test(text)) {
+    return "'" + text;
+  }
+  return text;
+}
 
 function doPost(e) {
   try {
@@ -71,25 +75,25 @@ function doPost(e) {
     delete safeData.token;
 
     sheet.appendRow([
-      data.submitted_at || new Date().toISOString(),
-      data.name || "",
-      data.email || "",
-      data.phone || "",
+      sanitizeCell(data.submitted_at || new Date().toISOString()),
+      sanitizeCell(data.name || ""),
+      sanitizeCell(data.email || ""),
+      sanitizeCell(data.phone || ""),
       data.consent ? "Yes" : "No",
-      data.business_type || "",
-      data.traffic_source || "",
-      data.conversion_path || "",
-      data.landing_place || "",
-      data.biggest_problem || "",
-      scores.need_type || "",
-      scores.verdict || "",
-      scores.total || 0,
-      scores.offer || 0,
-      scores.traffic || 0,
-      scores.path || 0,
-      scores.assets || 0,
-      scores.weakest || "",
-      JSON.stringify(safeData),
+      sanitizeCell(data.business_type || ""),
+      sanitizeCell(data.traffic_source || ""),
+      sanitizeCell(data.conversion_path || ""),
+      sanitizeCell(data.landing_place || ""),
+      sanitizeCell(data.biggest_problem || ""),
+      sanitizeCell(scores.need_type || ""),
+      sanitizeCell(scores.verdict || ""),
+      Number(scores.total) || 0,
+      Number(scores.offer) || 0,
+      Number(scores.traffic) || 0,
+      Number(scores.path) || 0,
+      Number(scores.assets) || 0,
+      sanitizeCell(scores.weakest || ""),
+      sanitizeCell(JSON.stringify(safeData)),
     ]);
 
     // Auto-promote consented leads with contact details into "01 Leads"
@@ -142,13 +146,13 @@ function promoteToLeads(ss, data, scores) {
     [
       today,
       "Assessment",
-      data.name || "",
-      data.business_type || "",
-      data.email || "",
+      sanitizeCell(data.name || ""),
+      sanitizeCell(data.business_type || ""),
+      sanitizeCell(data.email || ""),
       "",
-      scores.need_type || "",
+      sanitizeCell(scores.need_type || ""),
       "",
-      data.conversion_path || "",
+      sanitizeCell(data.conversion_path || ""),
       "N",
       "Discovery",
       "Review assessment & follow up",
@@ -156,7 +160,7 @@ function promoteToLeads(ss, data, scores) {
       today,
     ],
   ]);
-  leadsSheet.getRange(targetRow, 17).setValue(notes);
+  leadsSheet.getRange(targetRow, 17).setValue(sanitizeCell(notes));
 }
 
 function jsonOut(obj) {

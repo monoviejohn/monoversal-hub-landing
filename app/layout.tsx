@@ -1,42 +1,62 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Space_Grotesk, Inter } from "next/font/google";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
+import { Crimson_Pro, Recursive, Source_Code_Pro } from "next/font/google";
+import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
-const display = Space_Grotesk({
+const crimsonPro = Crimson_Pro({
   subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-display",
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-crimson",
 });
 
-const body = Inter({
+const recursive = Recursive({
   subsets: ["latin"],
-  variable: "--font-body",
+  weight: ["400", "500", "600"],
+  variable: "--font-recursive",
 });
+
+const sourceCodePro = Source_Code_Pro({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-source-code",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#FBF7F0",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://monoversalhub.vercel.app"),
-  title: "Monoversal Hub — Conversion Destinations for Experts & Local Services",
+  title: "Monoversal Hub — Warm Attention to Booked Calls",
   description:
-    "Monoversal Hub builds focused conversion landing pages for coaches, course creators, educators and local service providers. Education first. Then we help you see the gap.",
+    "Replace scattered bio links with one calm offer page in 14 days—$2,500 upfront, 100% ownership, 30-day warranty. Build fast, grow faster.",
   openGraph: {
-    title: "Monoversal Hub — Turn warm interest into one clear next step",
+    title: "Monoversal Hub — Warm Attention to Booked Calls",
     description:
-      "One page. One offer. One clear action. Dedicated conversion destinations for experts and local service providers.",
+      "Replace scattered bio links with one calm offer page in 14 days—$2,500 upfront, 100% ownership, 30-day warranty. Build fast, grow faster.",
     url: "https://monoversalhub.vercel.app",
     siteName: "Monoversal Hub",
     type: "website",
+    locale: "en_US",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Monoversal Hub — Turn warm interest into one clear next step",
+        alt: "Monoversal Hub — Warm Attention to Booked Calls",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@MonoviePJ",
+    creator: "@MonoviePJ",
+    title: "Monoversal Hub — Warm Attention to Booked Calls",
+    description:
+      "Replace scattered bio links with one calm offer page in 14 days—$2,500 upfront, 100% ownership, 30-day warranty. Build fast, grow faster.",
   },
   icons: {
     icon: [
@@ -76,41 +96,71 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Monoversal Hub",
-  url: "https://monoversalhub.vercel.app",
-  email: "monoversalhub@gmail.com",
-  description:
-    "Conversion landing pages for coaches, course creators, educators and local service providers.",
-  founder: {
-    "@type": "Person",
-    name: "Monovie Peniel John",
-    jobTitle: "Founder & Lead Developer",
-  },
-  sameAs: [
-    "https://share.google/6c1WkqwBnE8dfnbSD",
-    "https://www.linkedin.com/in/monovie-john-609849250",
-    "https://github.com/monoviejohn",
-    "https://x.com/MonoviePJ",
-    "https://www.instagram.com/monoviepj",
-    "https://www.tiktok.com/@monoviepj",
-    "https://www.facebook.com/share/19MMkNfVQm/",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      name: "Monoversal Hub",
+      url: "https://monoversalhub.vercel.app",
+      email: "mailto:monoversalhub@gmail.com",
+      slogan: "Build fast, grow faster.",
+      description:
+        "For creators, coaches, and solo operators. Replace scattered bio links with one calm page built around a single paid offer in 14 days.",
+      logo: "https://monoversalhub.vercel.app/images/monoversal_logo_mark_1798818008108.jpg",
+      image: "https://monoversalhub.vercel.app/images/og_home_card_1798818010728.jpg",
+      founder: {
+        "@type": "Person",
+        name: "Monovie John",
+        jobTitle: "Founder & Lead Builder",
+        email: "mailto:monoversalhub@gmail.com",
+        sameAs: [
+          "https://www.linkedin.com/in/monovie-john-609849250",
+          "https://github.com/monoviejohn",
+          "https://x.com/MonoviePJ",
+          "https://www.instagram.com/monoviepj",
+          "https://www.tiktok.com/@monoviepj",
+          "https://www.facebook.com/share/19MMkNfVQm/",
+        ],
+      },
+      sameAs: [
+        "https://share.google/6c1WkqwBnE8dfnbSD",
+        "https://www.linkedin.com/in/monovie-john-609849250",
+        "https://github.com/monoviejohn",
+        "https://x.com/MonoviePJ",
+        "https://www.instagram.com/monoviepj",
+        "https://www.tiktok.com/@monoviepj",
+        "https://www.facebook.com/share/19MMkNfVQm/",
+      ],
+      makesOffer: {
+        "@type": "Offer",
+        name: "14-Day Single-Offer Conversion Page Sprint",
+        price: "2500",
+        priceCurrency: "USD",
+        description:
+          "Fixed 100% upfront fee including Discovery audit, 30-minute onboarding interview, copywriting, custom responsive design, 2 revision rounds, domain and Calendly integration, 100% ownership handoff, on-time 14-day pledge, and 30-day material defect warranty.",
+      },
+    },
+    {
+      "@type": "WebSite",
+      name: "Monoversal Hub",
+      url: "https://monoversalhub.vercel.app",
+      description: "One page. One offer. One conversion. Build fast, grow faster.",
+    },
   ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body className="font-sans antialiased">
+    <html
+      lang="en"
+      className={`${crimsonPro.variable} ${recursive.variable} ${sourceCodePro.variable}`}
+    >
+      <body className="bg-cream text-on-cream font-body min-h-screen antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Header />
-        {children}
-        <Footer />
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );
 }
-
