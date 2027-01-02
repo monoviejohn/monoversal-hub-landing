@@ -9,7 +9,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  Clock3,
   Compass,
+  Video,
 } from "lucide-react";
 import {
   BRAND_LOGO_PATH,
@@ -138,6 +140,15 @@ export default function AssessmentPage() {
   const leakLabel = LEAK_MAP[answers[2]] || 'one clear destination';
   const timeLabel = TIME_MAP[answers[3]] || '14-day sprint';
   const briefSummary = `Traffic: ${trafficLabel} · Offer: ${offerLabel} · Fix: ${leakLabel} · Target: ${timeLabel}`;
+  const resultSummary = [
+    "Monoversal Diagnostic — Results Summary",
+    `Fit: Strong Fit | Readiness: ${readiness}/100`,
+    `Recommended Build: Single-Offer Authority Page (${SPRINT_PRICING.price} fixed · 14-Day Sprint)`,
+    `Traffic: ${trafficLabel}`,
+    `Offer: ${offerLabel}`,
+    `Fix: ${leakLabel}`,
+    `Target: ${timeLabel}`,
+  ].join("\n");
 
   const goNext = () => {
     if (selectedOption?.notFit) {
@@ -287,12 +298,13 @@ export default function AssessmentPage() {
     setCopyError(false);
     if (!navigator.clipboard) {
       setCopyError(true);
+      window.setTimeout(() => setCopyError(false), 2500);
       return;
     }
     try {
-      await navigator.clipboard.writeText(briefSummary);
+      await navigator.clipboard.writeText(resultSummary);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
+      window.setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopyError(true);
       window.setTimeout(() => setCopyError(false), 2500);
@@ -309,7 +321,9 @@ export default function AssessmentPage() {
       ? 'Fit Check'
       : 'Results';
   const headerStepShort =
-    view === 'diagnostic'
+    view === 'success'
+      ? 'Results'
+      : view === 'diagnostic'
       ? `${currentStep + 1} / ${totalSteps}`
       : view === 'contact'
       ? `${totalSteps} / ${totalSteps}`
@@ -328,38 +342,67 @@ export default function AssessmentPage() {
   }
 
   return (
-    <div className="bg-cream text-on-cream font-body min-h-screen flex flex-col">
+    <div
+      className={`font-body min-h-screen flex flex-col ${
+        view === 'success'
+          ? 'bg-[#FAF8F4] text-[#1F1916]'
+          : 'bg-cream text-on-cream'
+      }`}
+    >
       {/* Focused Distraction-Free Task Flow Header */}
-      <header className="border-b border-outline bg-cream">
-        <div className="max-w-4xl mx-auto px-gutter-md lg:px-gutter-xl h-16 sm:h-20 flex items-center justify-between gap-gutter-md">
+      <header
+        className={`border-b ${
+          view === 'success'
+            ? 'sticky top-0 z-20 border-[#D0C4BF]/70 bg-[#FAF8F4]'
+            : 'border-outline bg-cream'
+        }`}
+      >
+        <div className="max-w-4xl mx-auto grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 px-gutter-md lg:px-gutter-xl h-16 sm:h-20 sm:gap-gutter-md">
           <button
             type="button"
             onClick={() => router.push("/")}
-            className="inline-flex items-center gap-gutter-sm min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange rounded cursor-pointer whitespace-nowrap shrink-0"
+            className={`inline-flex items-center gap-gutter-sm min-h-[44px] justify-self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange rounded cursor-pointer whitespace-nowrap shrink-0 ${
+              view === 'success' ? 'text-[#655D59]' : 'text-muted-text'
+            }`}
           >
-            <ArrowLeft size={18} className="text-muted-text" aria-hidden="true" />
-            <span className="font-label text-label-md text-on-cream hidden sm:inline">
+            <ArrowLeft size={18} aria-hidden="true" />
+            <span className={`font-label text-label-md hidden sm:inline ${view === 'success' ? 'text-[#1F1916]' : 'text-on-cream'}`}>
               Exit to Home
             </span>
-            <span className="font-label text-label-sm text-on-cream sm:hidden">Exit</span>
+            <span className={`font-label text-label-sm sm:hidden ${view === 'success' ? 'text-[#1F1916]' : 'text-on-cream'}`}>Exit</span>
           </button>
 
-          <div className="flex items-center gap-gutter-sm shrink-0">
-            <Image
-              src={BRAND_LOGO_PATH}
-              alt=""
-              aria-hidden="true"
-              className="hidden sm:block w-7 h-7 rounded object-cover shrink-0"
-              width={28}
-              height={28}
-            />
-            <span className="font-headline text-headline-sm text-on-cream">
-              <span className="hidden sm:inline">Monoversal Diagnostic</span>
-              <span className="sm:hidden">Diagnostic</span>
+          <div className="flex items-center gap-1 justify-self-center shrink-0 sm:gap-gutter-sm">
+            {view === 'success' ? (
+              <span
+                aria-hidden="true"
+                className="inline-flex h-7 w-7 shrink-0 select-none items-center justify-center rounded-sm bg-[#1F1916] font-display text-body-md font-bold text-[#FAF8F4]"
+              >
+                M
+              </span>
+            ) : (
+              <Image
+                src={BRAND_LOGO_PATH}
+                alt=""
+                aria-hidden="true"
+                className="hidden sm:block w-7 h-7 rounded object-cover shrink-0"
+                width={28}
+                height={28}
+              />
+            )}
+            <span className={`font-headline text-label-md sm:text-headline-sm ${view === 'success' ? 'text-[#1F1916]' : 'text-on-cream'}`}>
+              {view === 'success' ? (
+                "Monoversal Diagnostic"
+              ) : (
+                <>
+                  <span className="hidden sm:inline">Monoversal Diagnostic</span>
+                  <span className="sm:hidden">Diagnostic</span>
+                </>
+              )}
             </span>
           </div>
 
-          <span className="font-mono text-mono-sm text-muted-text tabular-nums whitespace-nowrap shrink-0">
+          <span className={`font-mono text-mono-sm tabular-nums whitespace-nowrap shrink-0 justify-self-end ${view === 'success' ? 'text-[#655D59]' : 'text-muted-text'}`}>
             <span className="hidden sm:inline">{headerStepLabel}</span>
             <span className="sm:hidden">{headerStepShort}</span>
           </span>
@@ -732,17 +775,15 @@ export default function AssessmentPage() {
         {/* RESULT: SUCCESS STATE */}
         {view === 'success' && (
           <section className="flex flex-col gap-gutter-lg">
-            <div className="rounded-md bg-dark-brown border border-outline-dark p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
-              <div className="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-dark pb-gutter-md">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-mono-sm text-sage">
-                  <CheckCircle2 size={16} aria-hidden="true" />
-                  <span>Strong Fit</span>
-                  <span aria-hidden="true">·</span>
-                  <span>14-Day Sprint</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{SPRINT_PRICING.price} fixed</span>
-                </div>
-                <span className="font-mono text-mono-md text-burnt-orange tabular-nums">
+            <section
+              aria-labelledby="diagnostic-headline"
+              className="flex flex-col gap-gutter-xl rounded-lg border border-[#3A302B] bg-[#1F1916] p-gutter-xl text-[#FAF8F4] shadow-sm sm:p-section-sm"
+            >
+              <div className="flex flex-col gap-gutter-sm border-b border-[#3A302B] pb-gutter-md sm:flex-row sm:items-baseline sm:justify-between">
+                <p className="font-mono text-mono-sm text-[#D0C4BF]">
+                  Strong Fit · 14-Day Sprint · {SPRINT_PRICING.price} fixed
+                </p>
+                <p className="font-mono text-mono-sm text-[#FF8B66] tabular-nums">
                   <ViewportNumber
                     startValue={Math.max(40, readiness - 24)}
                     value={readiness}
@@ -752,112 +793,147 @@ export default function AssessmentPage() {
                     trend={1}
                     className="nf-number"
                   />
-                </span>
+                </p>
               </div>
 
-              <div className="flex flex-col gap-gutter-sm">
-                <h1 className="font-display text-headline-lg-mobile sm:text-display-lg text-on-dark-brown text-balance">
+              <div className="flex flex-col gap-gutter-md">
+                <h1
+                  id="diagnostic-headline"
+                  className="font-display text-display-lg-mobile text-[#FAF8F4] text-balance md:text-display-lg"
+                >
                   {resultHeadline}
                 </h1>
-                <p className="font-body text-body-lg text-outline max-w-prose">
+                <p className="font-body text-body-lg text-[#D0C4BF] max-w-prose text-pretty">
                   Recommended build:{' '}
-                  <strong className="text-on-dark-brown font-medium">
+                  <strong className="text-[#FAF8F4] font-semibold">
                     Single-Offer Authority Page
                   </strong>{' '}
                   for your {offerLabel}, turning {trafficLabel} into booked Calendly calls.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md pt-gutter-sm">
-                <div className="rounded bg-warm-brown border border-outline-dark p-gutter-md flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-md text-burnt-orange">First fix</span>
-                  <p className="font-body text-body-sm text-on-warm-brown">
+              <div className="grid grid-cols-1 gap-gutter-xl border-t border-[#3A302B] pt-gutter-xl md:grid-cols-3">
+                <div className="flex flex-col gap-gutter-xs">
+                  <h2 className="font-label text-label-md text-[#FF8B66]">First fix</h2>
+                  <p className="font-body text-body-md text-[#FAF8F4] text-pretty">
                     Focus on {leakLabel} so buyers stay on one path.
                   </p>
                 </div>
-                <div className="rounded bg-warm-brown border border-outline-dark p-gutter-md flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-md text-burnt-orange">Timeline</span>
-                  <p className="font-body text-body-sm text-on-warm-brown">
+                <div className="flex flex-col gap-gutter-xs">
+                  <h2 className="font-label text-label-md text-[#FF8B66]">Timeline</h2>
+                  <p className="font-body text-body-md text-[#FAF8F4] text-pretty">
                     14 days from Discovery to your live custom domain.
                   </p>
                 </div>
-                <div className="rounded bg-warm-brown border border-outline-dark p-gutter-md flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-md text-burnt-orange">Warranty</span>
-                  <p className="font-body text-body-sm text-on-warm-brown">
+                <div className="flex flex-col gap-gutter-xs">
+                  <h2 className="font-label text-label-md text-[#FF8B66]">Warranty</h2>
+                  <p className="font-body text-body-md text-[#FAF8F4] text-pretty">
                     30-day material defect warranty included at launch.
                   </p>
                 </div>
               </div>
 
-              {/* Calendly Brief Preview */}
-              <div className="rounded bg-warm-brown border border-outline-dark p-gutter-md flex flex-col gap-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-label text-label-md text-on-warm-brown">
-                    Your diagnostic summary (included with Calendly booking)
-                  </span>
+              <div className="flex flex-col gap-gutter-md border-t border-[#3A302B] pt-gutter-xl sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-wrap items-center gap-gutter-md">
                   <button
                     type="button"
                     onClick={handleCopyBrief}
-                    className="px-3 py-1 rounded border border-outline-dark text-outline hover:text-on-dark-brown font-label text-label-sm cursor-pointer transition-colors"
+                    aria-live="polite"
+                    className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded border px-gutter-lg py-gutter-sm font-label text-label-md transition-colors hover:border-[#D0C4BF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange ${
+                      copied
+                        ? 'border-[#2E7D32] bg-[#1B3320] text-[#81C784]'
+                        : 'border-[#3A302B] bg-[#2A221E] text-[#FAF8F4]'
+                    }`}
                   >
-                    {copied ? 'Copied' : copyError ? "Couldn't copy" : 'Copy summary'}
+                    {copied ? 'Copied' : copyError ? "Couldn't copy" : 'Copy Summary'}
                   </button>
+                  <span className={`font-body text-body-sm ${
+                    copied ? 'text-[#81C784]' : copyError ? 'text-[#FF8B66]' : 'text-[#D0C4BF]'
+                  }`}>
+                    {copied
+                      ? 'Summary copied—paste it into the Calendly notes below before confirming.'
+                      : copyError
+                      ? 'Could not copy the summary. You can still use the result details above.'
+                      : 'Paste into the Calendly notes below before confirming.'}
+                  </span>
                 </div>
-                <p className="font-mono text-mono-sm text-outline break-words">{briefSummary}</p>
-              </div>
-
-              <div className="pt-gutter-md border-t border-outline-dark flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-                <a
-                  href={CALENDLY_BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-tactile inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-3.5 rounded bg-burnt-orange text-on-burnt-orange font-label text-label-lg hover:bg-burnt-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
-                >
-                  <span>Book via Calendly</span>
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
                 <button
                   type="button"
                   onClick={restartDiagnostic}
-                  className="font-label text-label-md text-outline hover:text-on-dark-brown underline underline-offset-4 min-h-[44px] cursor-pointer"
+                  className="min-h-[44px] self-start rounded py-gutter-xs font-label text-label-md text-[#D0C4BF] underline underline-offset-4 decoration-[#3A302B] transition-colors hover:text-[#FAF8F4] hover:decoration-[#FAF8F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange sm:self-center"
                 >
                   Retake Assessment
                 </button>
               </div>
-            </div>
+            </section>
 
-            {/* Inline Calendly Booking Widget */}
-            <div
-              id="calendly-booking"
-              className="rounded-md bg-surface-card border border-outline p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md scroll-mt-20"
+            <section
+              id="discovery-booking"
+              aria-labelledby="booking-heading"
+              className="scroll-mt-20 overflow-hidden rounded-lg border border-[#D0C4BF] bg-white shadow-sm"
             >
-              <div className="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
-                <div>
-                  <h2 className="font-headline text-headline-sm text-on-surface-card">
+              <header className="flex flex-col gap-gutter-md border-b border-[#D0C4BF] p-gutter-xl sm:flex-row sm:items-end sm:justify-between">
+                <div className="flex flex-col gap-gutter-xs">
+                  <h2 id="booking-heading" className="font-display text-headline-md text-[#1F1916] text-balance">
                     Pick a time for your Discovery call
                   </h2>
-                  <p className="font-body text-body-sm text-muted-text">
-                    {name.trim()
-                      ? `We pre-filled your details for ${name.trim()}. Paste your copied summary into the notes before confirming.`
-                      : 'Paste your copied diagnostic summary into the booking notes before confirming.'}
+                  <p className="font-body text-body-md text-[#655D59] text-pretty">
+                    Details pre-filled for <strong className="font-semibold text-[#1F1916]">{name.trim() || 'you'}</strong>. Paste your copied summary into the notes before confirming.
                   </p>
                 </div>
                 <a
                   href={CALENDLY_BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-card underline underline-offset-4 hover:text-burnt-orange-hover whitespace-nowrap shrink-0"
+                  onClick={() => track("cta_click", { label: "book_discovery_call", location: "result" })}
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-gutter-xs self-start rounded font-label text-label-md text-[#1F1916] underline underline-offset-4 decoration-[#D0C4BF] transition-colors hover:text-burnt-orange-hover hover:decoration-burnt-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange sm:self-end"
                 >
                   <span>Open in new tab</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
-              </div>
+              </header>
 
-              <CalendlyEmbed
-                url={CALENDLY_BOOKING_URL}
-                prefill={{ name: name.trim(), email: email.trim() }}
-              />
-            </div>
+              <div className="grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)]">
+                <aside
+                  aria-label="Discovery call details"
+                  className="flex flex-col justify-between gap-gutter-lg border-b border-[#D0C4BF] bg-[#FAF8F4]/50 p-gutter-xl md:border-b-0 md:border-r"
+                >
+                  <div className="flex flex-col gap-gutter-md">
+                    <div className="flex flex-col gap-gutter-xs">
+                      <span className="font-mono text-mono-sm uppercase tracking-wider text-[#655D59]">
+                        Monoversal Hub
+                      </span>
+                      <h3 className="font-headline text-headline-sm text-[#1F1916]">
+                        Discovery Call
+                      </h3>
+                    </div>
+                    <div className="flex flex-col gap-gutter-sm font-body text-body-sm text-[#655D59]">
+                      <div className="flex items-center gap-gutter-sm">
+                        <Clock3 size={18} aria-hidden="true" />
+                        <span>30 min</span>
+                      </div>
+                      <div className="flex items-start gap-gutter-sm">
+                        <Video size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+                        <span>Web conferencing details provided upon confirmation.</span>
+                      </div>
+                    </div>
+                    <p className="border-t border-[#D0C4BF] pt-gutter-sm font-body text-body-sm text-[#655D59] text-pretty">
+                      A focused conversation to review your assessment result and decide the next step.
+                    </p>
+                  </div>
+                  <div className="border-t border-[#D0C4BF]/70 pt-gutter-md font-label text-label-sm text-[#655D59]">
+                    Powered by Calendly
+                  </div>
+                </aside>
+
+                <div className="min-w-0 p-gutter-md sm:p-gutter-lg">
+                  <CalendlyEmbed
+                    url={CALENDLY_BOOKING_URL}
+                    prefill={{ name: name.trim(), email: email.trim() }}
+                  />
+                </div>
+              </div>
+            </section>
           </section>
         )}
       </main>
