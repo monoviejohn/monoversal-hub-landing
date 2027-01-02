@@ -2,7 +2,7 @@ export const BRAND_NAME = "Monoversal Hub";
 export const BRAND_SLOGAN = "Build fast, grow faster.";
 export const BRAND_LOGO_PATH = "/images/monoversal_logo_mark_1798818008108.jpg";
 export const STUDIO_EMAIL = "monoversalhub@gmail.com";
-export const CALENDLY_BOOKING_URL = "https://calendly.com/monoversalhub";
+export const CALENDLY_BOOKING_URL = "https://calendly.com/monoversalhub/discovery-call";
 
 export interface CaseStudy {
   id: number;
